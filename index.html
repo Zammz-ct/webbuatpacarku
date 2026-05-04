@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Untuk Kamu ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Comic Sans MS', cursive;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  overflow: hidden;
+  text-align: center;
+  color: #fff;
+}
+
+.container {
+  position: relative;
+  top: 30%;
+}
+
+h1 {
+  font-size: 28px;
+}
+
+button {
+  padding: 15px 25px;
+  font-size: 18px;
+  background: #ff4d6d;
+  border: none;
+  border-radius: 20px;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #c9184a;
+}
+
+#pesan {
+  margin-top: 20px;
+  font-size: 22px;
+}
+
+/* Love jatuh */
+.love {
+  position: absolute;
+  color: red;
+  font-size: 20px;
+  animation: jatuh linear infinite;
+}
+
+@keyframes jatuh {
+  0% {transform: translateY(-100px);}
+  100% {transform: translateY(100vh);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Musik -->
+<audio autoplay loop>
+  <source src="https://files.catbox.moe/5z3p6k.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+  <h1>Hai kamu yang lucu ❤️</h1>
+  <button onclick="mulai()">Klik aku 😳</button>
+  <p id="pesan"></p>
+</div>
+
+<script>
+// efek ketik
+let text = "Terimakasih karena udah suka sama aku ❤️ Aku seneng banget punya kamu 😳💕";
+let i = 0;
+
+function mulai() {
+  ketik();
+}
+
+function ketik() {
+  if (i < text.length) {
+    document.getElementById("pesan").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(ketik, 50);
+  }
+}
+
+// love jatuh
+function loveJatuh() {
+  const love = document.createElement("div");
+  love.classList.add("love");
+  love.innerHTML = "❤️";
+  love.style.left = Math.random() * 100 + "vw";
+  love.style.animationDuration = (Math.random() * 3 + 2) + "s";
+  document.body.appendChild(love);
+
+  setTimeout(() => {
+    love.remove();
+  }, 5000);
+}
+
+setInterval(loveJatuh, 300);
+</script>
+
+</body>
+</html>
